@@ -3,10 +3,17 @@ WORKDIR /src
 COPY apps/api/EgyProperty.Api.csproj apps/api/
 RUN dotnet restore apps/api/EgyProperty.Api.csproj
 COPY apps/api/ apps/api/
-RUN dotnet publish apps/api/EgyProperty.Api.csproj -c Release -o /app/publish
+RUN dotnet publish apps/api/EgyProperty.Api.csproj -c Release -o /app/publish /p:UseAppHost=false
 
 FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS runtime
 WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends curl \
+    && rm -rf /var/lib/apt/lists/* \
+    && adduser --disabled-password --gecos "" appuser \
+    && mkdir -p /app/media && chown -R appuser:appuser /app
+USER appuser
 COPY --from=build /app/publish .
 EXPOSE 8080
+HEALTHCHECK --interval=10s --timeout=5s --start-period=20s --retries=5 \
+  CMD curl -f http://localhost:8080/health || exit 1
 ENTRYPOINT ["dotnet", "EgyProperty.Api.dll"]
