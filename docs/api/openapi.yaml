@@ -1,0 +1,35 @@
+openapi: 3.1.0
+info:
+  title: Egy Property Real Estate API
+  version: 1.0.0
+servers:
+  - url: https://api.egyproperty.eg/v1
+paths:
+  /properties:
+    get:
+      summary: List paginated properties with district, type, and search filters
+      responses:
+        "200":
+          description: Paginated property list
+    post:
+      summary: Create a new property listing (Authenticated)
+      responses:
+        "201":
+          description: Created property
+  /properties/{slug}:
+    get:
+      summary: Retrieve single property by slug
+      responses:
+        "200":
+          description: Property details
+  /leads:
+    get:
+      summary: List CRM leads (Authenticated)
+      responses:
+        "200":
+          description: Lead pipeline
+    post:
+      summary: Submit public buyer inquiry
+      responses:
+        "201":
+          description: Lead recorded

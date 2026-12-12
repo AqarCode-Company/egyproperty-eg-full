@@ -1,11 +1,12 @@
-<div align="center">
+# Egy Property Monorepo
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Production-oriented real estate platform built with Next.js App Router, TypeScript, Tailwind CSS, ASP.NET Core Web API, and PostgreSQL.
 
-  <h1>Built with AI Studio</h2>
+## Workspace Layout
 
-  <p>The fastest path from prompt to production with Gemini.</p>
-
-  <a href="https://aistudio.google.com/apps">Start building</a>
-
-</div>
+- `apps/web` — Public Next.js App Router website (SSR, SEO, bilingual EN/AR RTL/LTR, property discovery, lead capture)
+- `apps/admin` — Independent Next.js App Router Admin Dashboard (inventory, projects, CRM, analytics, RBAC)
+- `apps/api` — ASP.NET Core 8 Web API + Entity Framework Core + PostgreSQL
+- `packages/` — Shared `ui`, `types`, `schemas`, `api-client`, `config`, `eslint-config`, `tsconfig`
+- `infrastructure/` — PostgreSQL DDL/seeds, Docker Compose, GitHub Actions CI
+- `docs/` — Architecture, OpenAPI 3.1, and database documentation

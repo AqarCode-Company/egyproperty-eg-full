@@ -1,0 +1,106 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", "IBM Plex Sans Arabic", Georgia, serif;
+  --font-arabic: "IBM Plex Sans Arabic", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-brand-obsidian: #0b0d10;
+  --color-brand-limestone: #f7f5f0;
+  --color-brand-bronze: #9a6b2f;
+  --color-brand-bronze-bright: #c58f48;
+  --color-brand-slate: #1c222b;
+}
+
+:root {
+  --surface-canvas: #faf9f6;
+  --surface-card: #ffffff;
+  --surface-muted: #f2efe9;
+  --border-hairline: #e5e0d5;
+  --text-primary: #14171c;
+  --text-secondary: #535a66;
+  --accent-primary: #9a6b2f;
+}
+
+.dark {
+  --surface-canvas: #090b0e;
+  --surface-card: #11151b;
+  --surface-muted: #181d26;
+  --border-hairline: #232a35;
+  --text-primary: #f4f2ed;
+  --text-secondary: #9ca3af;
+  --accent-primary: #c58f48;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html[dir="rtl"] body {
+  font-family: var(--font-arabic);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Theme-aware refined scrollbars (no stepper arrows) */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(120, 113, 108, 0.35) transparent;
+  }
+
+  .dark * {
+    scrollbar-color: rgba(161, 161, 170, 0.3) transparent;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-button,
+::-webkit-scrollbar-button:single-button,
+::-webkit-scrollbar-button:start:decrement,
+::-webkit-scrollbar-button:end:increment {
+  display: none;
+  width: 0;
+  height: 0;
+  background: transparent;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(120, 113, 108, 0.35);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(154, 107, 47, 0.65);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background-color: rgba(161, 161, 170, 0.28);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(197, 143, 72, 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

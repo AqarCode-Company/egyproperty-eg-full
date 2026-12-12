@@ -1,0 +1,37 @@
+{
+  "name": "@egy-property/web",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --port 3001",
+    "build": "next build",
+    "start": "next start --port 3001",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@egy-property/api-client": "workspace:*",
+    "@egy-property/config": "workspace:*",
+    "@egy-property/schemas": "workspace:*",
+    "@egy-property/types": "workspace:*",
+    "@egy-property/ui": "workspace:*",
+    "@hookform/resolvers": "^5.0.1",
+    "@tanstack/react-query": "^5.66.0",
+    "lucide-react": "^0.546.0",
+    "motion": "^12.23.24",
+    "next": "^15.2.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "react-hook-form": "^7.54.2",
+    "zod": "^4.0.0",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.10",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.7.0"
+  }
+}
