@@ -9,6 +9,8 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     public DbSet<Project> Projects => Set<Project>();
     public DbSet<Property> Properties => Set<Property>();
     public DbSet<Lead> Leads => Set<Lead>();
+    public DbSet<AppUser> Users => Set<AppUser>();
+    public DbSet<MediaAsset> MediaAssets => Set<MediaAsset>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -49,6 +51,25 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
             e.HasKey(x => x.Id);
             e.HasIndex(x => x.Status);
             e.HasIndex(x => x.CreatedAt);
+        });
+
+        modelBuilder.Entity<AppUser>(e =>
+        {
+            e.ToTable("users");
+            e.HasKey(x => x.Id);
+            e.HasIndex(x => x.Email).IsUnique();
+            e.Property(x => x.Email).HasMaxLength(320);
+            e.Property(x => x.FullName).HasMaxLength(200);
+            e.Property(x => x.Role).HasMaxLength(32);
+        });
+
+        modelBuilder.Entity<MediaAsset>(e =>
+        {
+            e.ToTable("media_assets");
+            e.HasKey(x => x.Id);
+            e.Property(x => x.FileName).HasMaxLength(512);
+            e.Property(x => x.ContentType).HasMaxLength(128);
+            e.Property(x => x.PublicUrl).HasMaxLength(1024);
         });
     }
 }
