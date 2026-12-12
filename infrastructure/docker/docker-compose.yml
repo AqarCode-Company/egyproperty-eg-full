@@ -2,47 +2,73 @@ services:
   postgres:
     image: postgres:16-alpine
     environment:
-      POSTGRES_DB: egy_property
-      POSTGRES_USER: postgres
+      POSTGRES_DB: ${POSTGRES_DB:-egy_property}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
     ports:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ../database/001_initial_schema.sql:/docker-entrypoint-initdb.d/001_initial_schema.sql:ro
+      - ../database/002_seed_egypt_portfolio.sql:/docker-entrypoint-initdb.d/002_seed_egypt_portfolio.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d egy_property"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
   api:
     build:
-      context: ../../
+      context: ../..
       dockerfile: infrastructure/docker/Dockerfile.api
     environment:
-      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=egy_property;Username=postgres;Password=${POSTGRES_PASSWORD:-postgres}
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Development}
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=${POSTGRES_DB:-egy_property};Username=${POSTGRES_USER:-postgres};Password=${POSTGRES_PASSWORD:-postgres}
+      Jwt__SigningKey: ${Jwt__SigningKey:-CHANGE_ME_TO_A_LONG_RANDOM_STRING_AT_LEAST_32_CHARS}
+      Jwt__Issuer: ${Jwt__Issuer:-https://api.egyproperty.eg}
+      Jwt__Audience: ${Jwt__Audience:-egy-property-clients}
+      Cors__AllowedOrigins: ${Cors__AllowedOrigins:-http://localhost:3001,http://localhost:3002}
+      Media__StorageRoot: /app/media
+      Media__PublicBaseUrl: ${Media__PublicBaseUrl:-http://localhost:5000/media}
     ports:
       - "5000:8080"
+    volumes:
+      - media_data:/app/media
     depends_on:
-      - postgres
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
 
   web:
     build:
-      context: ../../
+      context: ../..
       dockerfile: infrastructure/docker/Dockerfile.web
     environment:
-      NEXT_PUBLIC_API_BASE_URL: http://api:8080/v1
+      NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:5000/v1}
     ports:
       - "3001:3000"
     depends_on:
-      - api
+      api:
+        condition: service_healthy
 
   admin:
     build:
-      context: ../../
+      context: ../..
       dockerfile: infrastructure/docker/Dockerfile.admin
     environment:
-      NEXT_PUBLIC_API_BASE_URL: http://api:8080/v1
+      NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:5000/v1}
     ports:
       - "3002:3000"
     depends_on:
-      - api
+      api:
+        condition: service_healthy
 
 volumes:
   pgdata:
+  media_data:
