@@ -8,12 +8,12 @@ import type {
   UserAccount,
 } from '@egy-property/types';
 
-export const IMG_HERO_CAIRO = '/src/assets/images/hero_cairo_residence_1797050276297.jpg';
-export const IMG_VILLA_NEW_CAIRO = '/src/assets/images/villa_new_cairo_1797050276349.jpg';
-export const IMG_PENTHOUSE_ZAYED = '/src/assets/images/penthouse_zayed_1797050276590.jpg';
-export const IMG_CHALET_NORTH_COAST = '/src/assets/images/chalet_north_coast_1797050276426.jpg';
-export const IMG_TOWER_NEW_CAPITAL = '/src/assets/images/tower_new_capital_1797050277059.jpg';
-export const IMG_INTERIOR_SUITE = '/src/assets/images/interior_living_suite_1797050277315.jpg';
+export const IMG_HERO_CAIRO = '/images/hero-cairo-residence.jpg';
+export const IMG_VILLA_NEW_CAIRO = '/images/villa-new-cairo.jpg';
+export const IMG_PENTHOUSE_ZAYED = '/images/penthouse-zayed.jpg';
+export const IMG_CHALET_NORTH_COAST = '/images/chalet-north-coast.jpg';
+export const IMG_TOWER_NEW_CAPITAL = '/images/tower-new-capital.jpg';
+export const IMG_INTERIOR_SUITE = '/images/interior-living-suite.jpg';
 
 export const EGY_DEVELOPERS: Developer[] = [
   {

@@ -15,7 +15,7 @@ INSERT INTO users (id, email, password_hash, full_name, role, is_active)
 VALUES (
   'a0000000-0000-4000-8000-000000000001',
   'admin@egyproperty.eg',
-  '$2a$11$8K1p/a0dL1LXMIgoEDFrwOfMQsUeQxH3qJ5qJ5qJ5qJ5qJ5qJ5qJu',
+  '$2b$11$yN5aju1bvmvANAvv7O8g..GVgog.llMoJXHsUbfRCiWBOJDlteKai',
   'Platform Admin',
   'admin',
   TRUE

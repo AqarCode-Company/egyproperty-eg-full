@@ -872,7 +872,7 @@ export function DeveloperManager({
             <input
               id="dev-cover-url"
               {...form.register('coverImage')}
-              placeholder="/src/assets/images/..."
+              placeholder="/images/cover-image.jpg"
               className="h-9 w-full rounded-lg border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-950 px-3 text-xs font-mono"
             />
             {form.formState.errors.coverImage && (

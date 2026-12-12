@@ -1,6 +1,10 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Tailwind v4 does not auto-scan the monorepo `packages/ui` sources, so the
+   shared component classes must be registered explicitly. */
+@source "../../../../packages/ui/src";
+
 @theme {
   --font-sans: var(--font-plus-jakarta), var(--font-ibm-arabic), system-ui, sans-serif;
   --font-serif: var(--font-cormorant), var(--font-ibm-arabic), Georgia, serif;

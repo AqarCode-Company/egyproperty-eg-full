@@ -1,6 +1,10 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Tailwind v4 does not auto-scan the monorepo `packages/ui` sources, so the
+   shared component classes must be registered explicitly. */
+@source "../../../../packages/ui/src";
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }

@@ -1,0 +1,32 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# build output
+.next/
+dist/
+out/
+build/
+coverage/
+*.tsbuildinfo
+.turbo/
+
+# dotnet
+bin/
+obj/
+
+# env & secrets
+.env
+.env.*
+!.env.example
+!.env*.example
+
+# vcs / os
+.git
+.gitignore
+.DS_Store
+*.log
+
+# docs & infra not needed in app build context (kept explicit)
+docs/
+*.md

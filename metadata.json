@@ -1,6 +1,0 @@
-{
-  "name": "Egy Property",
-  "description": "Premier Egyptian luxury real estate discovery platform, developer directory, and enterprise property CRM.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
